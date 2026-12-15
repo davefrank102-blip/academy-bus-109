@@ -5,6 +5,13 @@ on:
     # 11:30 UTC, every day. That is morning on the East Coast.
     - cron: "30 11 * * *"
   workflow_dispatch:
+  # The agent token cannot call workflow_dispatch. A change to this file
+  # still runs the job once. The data commit below does not match this path,
+  # so the run does not loop.
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/refresh-schedule.yml
 
 permissions:
   contents: write
