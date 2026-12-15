@@ -1,8 +1,10 @@
 name: Deploy Pages
 
+# Runs only when you start it. A push does not publish, because this repo's
+# token cannot create the Pages site. Turn Pages on once under Settings →
+# Pages → Deploy from a branch → main → / (root). After that, main itself
+# is the site and this workflow is not required.
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 
 permissions:

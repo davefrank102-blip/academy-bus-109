@@ -2,9 +2,15 @@
 
 Phone timetable for Academy Bus at **Garden State Parkway Exit 109** (Lincroft / Red Bank park and ride) on the Parkway to Port Authority route.
 
-Live site: <https://davefrank102-blip.github.io/academy-bus-109/>
+Live site, once Pages is turned on: <https://davefrank102-blip.github.io/academy-bus-109/>
 
-Pushes to `main` deploy that site with GitHub Actions (`.github/workflows/pages.yml`).
+The timetable is already on `main`. GitHub’s token for this repo cannot create the Pages site (the API returns 403). Turn it on once:
+
+1. Open [Settings → Pages](https://github.com/davefrank102-blip/academy-bus-109/settings/pages).
+2. Under **Build and deployment**, choose **Deploy from a branch**.
+3. Branch **main**, folder **/ (root)**, then Save.
+
+The URL above should load about a minute later.
 
 It shows the next buses from Exit 109 into the city and the next buses back from Port Authority, using America/New_York. Monday–Thursday, Friday, and the posted holiday sheets are separate. Weekend days have no sheet. After the first visit it works offline, and you can add it to your home screen.
 
