@@ -4,6 +4,8 @@ Phone timetable for Academy Bus at **Garden State Parkway Exit 109** (Lincroft /
 
 Live site: <https://davefrank102-blip.github.io/academy-bus-109/>
 
+Pushes to `main` deploy that site with GitHub Actions (`.github/workflows/pages.yml`).
+
 It shows the next buses from Exit 109 into the city and the next buses back from Port Authority, using America/New_York. Monday–Thursday, Friday, and the posted holiday sheets are separate. Weekend days have no sheet. After the first visit it works offline, and you can add it to your home screen.
 
 ## Where the times come from
