@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Academy Bus times from Garden State Parkway Exit 109 in Lincroft to the Port Authority Bus Terminal.">
+  <meta name="theme-color" content="#0e3a5d" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#10161d" media="(prefers-color-scheme: dark)">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Exit 109">
+  <title>Exit 109 — Academy Bus</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <p class="eyebrow">Garden State Parkway · fare zone 29</p>
+    <h1>Exit 109</h1>
+    <p class="lede">Lincroft park &amp; ride to Port Authority</p>
+    <p id="clock" class="clock">Loading New York time…</p>
+  </header>
+  <main id="app">
+    <p class="loading">Loading the timetable…</p>
+  </main>
+  <noscript>
+    <p>This timetable needs JavaScript. The schedule file is at <a href="data/schedule.json">data/schedule.json</a>.</p>
+  </noscript>
+  <script src="app.js"></script>
+</body>
+</html>

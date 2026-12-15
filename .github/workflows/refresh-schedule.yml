@@ -1,0 +1,64 @@
+name: Refresh schedule
+
+on:
+  schedule:
+    # 11:30 UTC, every day. That is morning on the East Coast.
+    - cron: "30 11 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: refresh-schedule
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install extractor
+        run: pip install -r requirements.txt
+
+      - name: Refresh from Academy Bus
+        id: refresh
+        continue-on-error: true
+        run: python -m scripts.refresh
+
+      - name: Check the extracted times
+        if: steps.refresh.outcome == 'success'
+        run: python -m unittest scripts.test_schedule
+
+      - name: Commit schedule data
+        if: success() || steps.refresh.outcome == 'failure'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/schedule.json source/pdfs
+          if git diff --cached --quiet; then
+            echo "No schedule changes to commit."
+          else
+            git commit -m "Update Exit 109 schedule from Academy Bus"
+            git push
+          fi
+
+      - name: Open an issue if the import failed
+        if: steps.refresh.outcome == 'failure'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          body="$(cat refresh-failure.md 2>/dev/null || echo 'The refresh script failed without a report.')"
+          existing="$(gh issue list --state open --search 'in:title Exit 109 schedule import failed' --json number --jq '.[0].number')"
+          if [ -n "$existing" ] && [ "$existing" != "null" ]; then
+            gh issue comment "$existing" --body "$body"
+          else
+            gh issue create --title "Exit 109 schedule import failed" --body "$body"
+          fi
+          exit 1
